@@ -1,0 +1,14 @@
+// Test fixture: per-repository opt-in + curation file (repo root).
+site title="テストフィクスチャ" category="Test" lang="ja" featured=#true
+
+section "概要" {
+    page "showcase/overview.md" slug="overview"
+}
+page "showcase/notes.md" section="記録" title="記録ノート（タイトル上書き）"
+
+// Override a global doc rule for this repo (custom title;
+// slug/section same as the global defaults):
+doc "DESIGN.md" title="設計メモ（カスタムタイトル）" slug="design" section="設計"
+
+// Opt out of a global doc: REPORT.md exists but must not appear as a page.
+exclude "REPORT.md"
